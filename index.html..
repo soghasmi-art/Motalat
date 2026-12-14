@@ -1,0 +1,249 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خانه‌ی قانونمند</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{direction:rtl;font-family:Vazirmatn," B Koodak",Tahoma,sans-serif;min-height:100vh;color:#33305a;overflow-x:hidden;
+ background:linear-gradient(#8fb8ff 0%,#ffd6ec 55%,#fff0b8 100%) fixed;line-height:1.8}
+/* پس‌زمینه */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bg svg{position:absolute;bottom:0;width:100%;height:42%}
+.sun{position:absolute;top:12px;left:14px;font-size:64px;animation:spin 14s linear infinite}
+.cloud{position:absolute;font-size:70px;opacity:.9;animation:drift linear infinite}
+.balloon{position:absolute;bottom:-90px;font-size:44px;animation:rise linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{from{left:-120px}to{left:110%}}
+@keyframes rise{to{transform:translateY(-120vh) rotate(12deg)}}
+#fx{position:fixed;inset:0;z-index:10;pointer-events:none}
+main{position:relative;z-index:1;max-width:680px;margin:auto;padding:70px 14px 70px}
+.card{background:rgba(255,255,255,.94);border-radius:30px;border:6px solid #fff;padding:20px 16px;
+ box-shadow:0 12px 30px rgba(40,70,130,.25);text-align:center;animation:pop .45s}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+h1{color:#a3003a;font-size:28px}
+h2{color:#7a0026;font-size:21px;margin-bottom:6px}
+.big{font-size:64px}
+input{font:inherit;font-size:20px;text-align:center;width:100%;max-width:320px;padding:10px;margin:14px 0;
+ border:4px dashed #a3003a;border-radius:20px;outline:none;background:#fff7f9}
+button{font:inherit;cursor:pointer;border:0;border-radius:18px;color:#33305a}
+.go{background:linear-gradient(#c9184a,#7a0026);color:#fff;font-size:20px;font-weight:bold;padding:10px 30px;
+ box-shadow:0 6px 0 #4a0016;margin-top:12px}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #4a0016}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:12px}
+.opt{background:#fbeef2;border:3px solid #e8b8c7;padding:10px 8px;font-size:17px;min-height:64px;transition:transform .15s}
+.opt:hover{transform:scale(1.04)}
+.opt.sel{background:#f6dbe3;border-color:#a3003a}
+.opt.ok{background:#f6dbe3;border-color:#7a0026}
+.opt.no{background:#ffd3d3;border-color:#a3003a}
+.opt:disabled{cursor:default;transform:none}
+.opt span{display:block;font-size:34px;line-height:1.3}
+.num{display:inline-block;background:#a3003a;color:#fff;border-radius:50%;width:28px;height:28px;font-size:15px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(9px)}75%{transform:translateX(-9px)}}
+#msg{min-height:34px;margin-top:12px;font-weight:bold;font-size:18px;color:#7a0026}
+#hud{position:fixed;top:10px;right:10px;left:90px;z-index:5;display:none;gap:8px;align-items:center}
+.pill{background:#fff;border-radius:30px;padding:4px 14px;font-weight:bold;box-shadow:0 3px 8px #0002;white-space:nowrap;color:#7a0026}
+#bar{flex:1;height:18px;background:#fff;border-radius:20px;overflow:hidden;border:3px solid #fff}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6dbe3,#c9184a,#7a0026);transition:width .5s}
+#mute{position:fixed;bottom:10px;left:10px;z-index:11;font-size:24px;background:#fff;padding:6px 10px;box-shadow:0 3px 8px #0003;border-radius:16px}
+.tablewrap{overflow-x:auto;margin-top:8px;border-radius:14px;border:3px solid #a3003a}
+table{border-collapse:collapse;width:100%;font-size:12px;background:#fff}
+th,td{border:1px solid #a3003a;padding:4px 3px;text-align:center}
+th{background:#f6dbe3}
+th span{display:block;font-size:20px}
+td{color:#a3003a;font-weight:bold;font-size:17px}
+td:first-child{color:#33305a;background:#f6dbe3;font-size:13px}
+.item{font-size:20px;background:#fbeef2;border-radius:22px;padding:14px;margin-top:12px;border:2px solid #e8b8c7}
+.stars{font-size:46px;letter-spacing:6px;color:#c9184a}
+.result{background:linear-gradient(135deg,#f6dbe3,#fbeef2);border:5px dashed #a3003a;border-radius:24px;padding:14px;margin:12px 0}
+.result b{overflow-wrap:anywhere;display:block;font-size:26px;color:#7a0026}
+#toast{position:fixed;top:40%;left:0;right:0;z-index:12;text-align:center;font-size:42px;font-weight:bold;color:#fff;
+ text-shadow:0 0 6px #a3003a,0 4px 0 #7a0026,0 0 24px #c9184a;pointer-events:none;opacity:0}
+#toast.show{animation:toast 1.4s}
+@keyframes toast{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.2)}75%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.house{position:absolute;bottom:14%;font-size:74px}
+.thanks{border:6px double #a3003a;border-radius:18px;background:repeating-linear-gradient(#fff 0 33px,#e8b8c7 33px 35px);padding:10px 14px;margin:12px 0;font-size:18px;overflow-wrap:anywhere}
+/* امضای طراح، کمی بالاتر از پایین */
+#designer{position:fixed;bottom:14px;left:0;right:0;z-index:9;text-align:center;font-size:14px;font-weight:bold;
+ color:#7a0026;pointer-events:none;text-shadow:0 1px 0 #fff,0 0 6px #fff}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="fx"></canvas>
+<div id="hud"><div class="pill" id="who"></div><div id="bar"><i></i></div><div class="pill">⭐ <span id="pts">۰</span></div></div>
+<main id="app"></main>
+<div id="toast"></div>
+<button id="mute" aria-label="صدا">🔊</button>
+<div id="designer">طراح آموزشی : سمیه قاسمی</div>
+
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let name='',score=0,stage=0;
+
+/* ---------- پس‌زمینه (منظره‌ی قبلی) ---------- */
+(function(){
+ let h='<div class="sun">🌞</div>';
+ [8,22,38].forEach((t,i)=>h+=`<div class="cloud" style="top:${t}%;animation-duration:${38+i*14}s;animation-delay:-${i*17}s">☁️</div>`);
+ for(let i=0;i<6;i++)h+=`<div class="balloon" style="left:${5+i*17}%;animation-duration:${16+i*3}s;animation-delay:-${i*5}s;filter:hue-rotate(${i*60}deg)">🎈</div>`;
+ h+=`<svg viewBox="0 0 800 300" preserveAspectRatio="none"><path d="M0 130Q200 30 420 140T800 110V300H0Z" fill="#9be37c"/><path d="M0 220Q180 130 400 220T800 200V300H0Z" fill="#5fc75a"/>`;
+ const c=['#ff6b9d','#ffd43b','#fff','#845ef7'];
+ for(let i=0;i<26;i++)h+=`<circle cx="${i*31+12}" cy="${250+(i*37%40)}" r="6" fill="${c[i%4]}"/>`;
+ $('#bg').innerHTML=h+'</svg><div class="house" style="right:3%">🏡</div><div class="house" style="left:16%">🌳</div>';
+})();
+
+/* ---------- صدا ---------- */
+let ac,muted=false;
+function audio(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}if(ac&&ac.state==='suspended')ac.resume();return muted?null:ac}
+function tone(f,t,d,type='triangle',v=.18,end){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;
+ o.type=type;o.frequency.setValueAtTime(f,s);if(end)o.frequency.exponentialRampToValueAtTime(end,s+d);
+ g.gain.setValueAtTime(.001,s);g.gain.exponentialRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);
+ o.connect(g).connect(a.destination);o.start(s);o.stop(s+d+.05)}
+function noise(t,d,v,freq){const a=audio();if(!a)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);
+ for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,3);
+ const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;g.gain.value=v;
+ s.connect(f).connect(g).connect(a.destination);s.start(a.currentTime+t)}
+const sClick=()=>tone(600,0,.09,'sine',.15,900);
+const sGood=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.3));tone(2093,.34,.4,'sine',.1)};
+const sBad=()=>{tone(300,0,.2,'sine',.2,220);tone(220,.18,.3,'sine',.2,160)};
+function sParty(){
+ [[523,0],[523,.14],[523,.28],[659,.42],[784,.66],[659,.86],[1047,1.04]].forEach(([f,t])=>{tone(f,t,t>1?.8:.2,'square',.08);tone(f/2,t,.25,'triangle',.12)});
+ for(let i=0;i<70;i++)noise(.2+Math.random()*2,.05,.5,1200+Math.random()*1500);
+ for(let i=0;i<4;i++){const t=.4+i*.5;tone(400,t,.35,'sine',.08,1600);noise(t+.35,.5,.9,500);for(let k=0;k<10;k++)noise(t+.4+Math.random()*.5,.03,.3,5000)}
+}
+
+/* ---------- نورافشانی (رنگ‌های زرشکی) ---------- */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],running=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+const COL=['#c9184a','#7a0026','#f6dbe3','#a3003a','#e8b8c7','#ff4d79'];
+function burst(x,y,n,conf){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=2+Math.random()*6;
+ parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(conf?3:0),life:60+Math.random()*40,c:COL[Math.random()*6|0],conf,r:Math.random()*6})}
+ if(!running){running=true;tick()}}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life>0);
+ parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.98;p.life--;p.r+=.2;cx.globalAlpha=Math.min(1,p.life/30);cx.fillStyle=p.c;
+  if(p.conf){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillRect(-5,-3,10,6);cx.restore()}
+  else{cx.shadowColor=p.c;cx.shadowBlur=12;cx.beginPath();cx.arc(p.x,p.y,3,0,7);cx.fill();cx.shadowBlur=0}});
+ cx.globalAlpha=1;if(parts.length)requestAnimationFrame(tick);else running=false}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('show');void e.offsetWidth;e.classList.add('show')}
+function cheer(){sGood();burst(innerWidth/2,innerHeight*.45,70,true);toast(['آفرین! 👏','عالی بود! 🌟','احسنت! 🎉','فوق‌العاده! 🚀'][Math.random()*4|0])}
+function party(){sParty();for(let i=0;i<9;i++)setTimeout(()=>{burst(innerWidth*(.1+Math.random()*.8),innerHeight*(.12+Math.random()*.45),80,false);burst(Math.random()*innerWidth,-10,30,true)},i*280)}
+
+/* ---------- ابزارهای مشترک ---------- */
+function add(p){score+=p;$('#pts').textContent=fa(score)}
+function card(html){app.innerHTML=`<div class="card">${html}<div id="msg" aria-live="polite"></div></div>`;scrollTo(0,0)}
+function msg(t){$('#msg').textContent=t}
+function nextBtn(label,fn){const b=document.createElement('button');b.className='go';b.textContent=label;b.onclick=()=>{sClick();fn()};$('.card').appendChild(b);b.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function next(){stage++;$('#bar i').style.width=(stage/STAGES.length*100)+'%';STAGES[stage]?STAGES[stage]():finish()}
+function done(text){msg(text);party();toast('مرحله تمام شد! 🏆');nextBtn(stage===STAGES.length-1?'دیدن کارنامه 🎓':'مرحله‌ی بعد ◀',next)}
+function btn(html,cls='opt'){const b=document.createElement('button');b.className=cls;b.innerHTML=html;return b}
+function wrong(el,text){sBad();el.classList.add('shake','no');msg(text);setTimeout(()=>el.classList.remove('shake','no'),700)}
+
+function quiz(box,q,answer,others,pts,hint,then){
+ let tries=0;box.innerHTML=`<p style="font-weight:bold;font-size:19px;margin-top:10px;color:#7a0026">${q}</p><div class="grid"></div>`;
+ const g=box.querySelector('.grid');
+ shuffle([answer,...others]).forEach(o=>{const b=btn(o);g.appendChild(b);b.onclick=()=>{
+  if(o===answer){g.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('ok');const p=tries?pts/2:pts;add(p);cheer();msg(`درست است! ${fa(p)} امتیاز گرفتی.`);then()}
+  else{tries++;b.disabled=true;wrong(b,'دوباره فکر کن 🤔 '+hint)}}});
+}
+
+/* ---------- مرحله ۱ ---------- */
+function stage1(){
+ card(`<h2>🚦 مرحله ۱: چراغ مقررات</h2><p><b>مقرّرات</b> می‌گوید چه کارهایی را انجام بدهیم یا ندهیم.</p><div id="q"></div>`);
+ const list=shuffle([['👟','کفش‌ها را بیرون از اتاق درمی‌آوریم.',1],['⚽','داخل اتاق توپ‌بازی می‌کنیم.',0],['😴','به موقع می‌خوابیم.',1],['📢','وقتی کسی نماز می‌خواند، صدای تلویزیون را بلند می‌کنیم.',0],['📚','کتاب و دفتر را سر جای خودش می‌گذاریم.',1],['💻','بدون اجازه، روی رایانه بازی نصب می‌کنیم.',0]]);
+ let i=0;
+ const show=()=>{const[e,t,ok]=list[i];msg('');
+  $('#q').innerHTML=`<p>کارت ${fa(i+1)} از ${fa(list.length)}</p><div class="item"><div class="big">${e}</div>${t}</div><div class="grid" style="grid-template-columns:1fr 1fr"></div>`;
+  [['<span>🟢</span>انجام بدهیم',1],['<span>🔴</span>انجام ندهیم',0]].forEach(([h,v])=>{const b=btn(h);$('#q .grid').appendChild(b);b.onclick=()=>{
+   $('#q').querySelectorAll('button').forEach(x=>x.disabled=true);
+   if(v===ok){b.classList.add('ok');add(4);cheer();msg('درست گفتی!')}
+   else{b.classList.add('no');sBad();msg(ok?'این کار خوب است و باید انجامش بدهیم.':'این کار را نباید انجام بدهیم.')}
+   i++;if(i<list.length)nextBtn('کارت بعد ◀',()=>{$('.card>.go').remove();show()});else done('چراغ مقررات را خوب شناختی! 🚦')}})};
+ show();
+}
+
+/* ---------- مرحله ۲ ---------- */
+function stage2(){
+ const items=shuffle([['👟','کفش','🚪 جاکفشیِ بیرون اتاق'],['📘','کتاب فارسی','📚 قفسه‌ی کتاب'],['👕','لباس مدرسه','🧥 کمد لباس'],['⚽','توپ','🌳 حیاط'],['🛏️','رختخواب','🗄️ جای رختخواب']]);
+ const places=shuffle(items.map(x=>x[2]));
+ card(`<h2>🧹 مرحله ۲: اتاق را مرتب کن</h2><p>هر وسیله را به جای خودش ببر.</p><div id="q"></div>`);
+ let i=0,miss=false;
+ const show=()=>{const[e,t,place]=items[i];
+  $('#q').innerHTML=`<div class="item"><div class="big">${e}</div><b>${t}</b> را کجا بگذارم؟</div><div class="grid"></div>`;
+  places.forEach(p=>{const b=btn(p);$('#q .grid').appendChild(b);b.onclick=()=>{
+   if(p!==place){miss=true;wrong(b,'اینجا جایش نیست! 🤔');return}
+   $('#q').querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('ok');add(miss?2:4);miss=false;msg('مرتب شد! ✨');tone(500+i*110,0,.3);burst(innerWidth/2,innerHeight/2,45,true);
+   i++;if(i<items.length)setTimeout(()=>{msg('');show()},900);else done('اتاق برق می‌زند! هر چیز سر جای خودش است. 🌟')}})};
+ show();
+}
+
+/* ---------- مرحله ۳ ---------- */
+function stage3(){
+ card(`<h2>🤔 مرحله ۳: تو بودی چه می‌کردی؟</h2><div id="q"></div>`);
+ const qs=[
+  ['🙏 مادرت نماز می‌خواند و کارتون دلخواهت شروع شده است.','صدای تلویزیون را کم می‌کنم.',['صدا را بلند می‌کنم تا بهتر بشنوم.','کنار مادرم توپ‌بازی می‌کنم.','از مادرم می‌خواهم جای دیگری برود.'],'آرامش مادر مهم است.'],
+  ['💿 دوستت یک بازی رایانه‌ای تازه به تو داده است.','اول از پدر و مادرم اجازه می‌گیرم.',['فوری آن را نصب می‌کنم.','پنهانی شب نصبش می‌کنم.','از دوستم می‌خواهم نصبش کند.'],'چه کسی باید اجازه بدهد؟'],
+  ['🔞 تو ۹ سال داری و روی یک کارتون نوشته شده «مناسب بالای ۱۲ سال».','آن را تماشا نمی‌کنم و کارتون مناسب سنم را می‌بینم.',['چون کارتون است، تماشایش می‌کنم.','وقتی کسی خانه نیست تماشایش می‌کنم.','فقط با صدای کم تماشایش می‌کنم.'],'به رده‌بندی سنی دقت کن.'],
+  ['📋 در کاربرگ تقسیم کار، در ردیف «مادر» و ستون «غذا پختن» علامت × هست. یعنی چه؟','مادر کارِ غذا پختن را انجام می‌دهد.',['مادر نباید غذا بپزد.','غذا پختن کار همه است.','امروز غذا نداریم.'],'در جدول، علامت نشان می‌دهد چه کسی چه کاری می‌کند.']];
+ let n=0;const ask=()=>{msg('');const[q,a,o,h]=qs[n];quiz($('#q'),q,a,o,6,h,()=>{n++;n<qs.length?nextBtn('سؤال بعد ◀',()=>{$('.card>.go').remove();ask()}):done('تصمیم‌های عاقلانه‌ای گرفتی! 🧠')})};
+ ask();
+}
+
+/* ---------- مرحله ۴ ---------- */
+function stage4(){
+ const pairs=[['🌙 دیر می‌خوابیم.','🥱 صبح خواب‌آلود و خسته‌ایم.'],['⚽ داخل اتاق توپ‌بازی می‌کنیم.','💥 ممکن است چیزی بشکند.'],['✏️ وسایل را سر جایش نمی‌گذاریم.','🔍 وسایل گم می‌شوند.'],['📺 صدای تلویزیون را بلند می‌کنیم.','📖 کسی که مطالعه می‌کند، حواسش پرت می‌شود.']];
+ card(`<h2>🔗 مرحله ۴: اگر رعایت نکنیم…</h2><p>اول یک <b>کار</b> را لمس کن و بعد <b>نتیجه‌اش</b> را.</p><div class="grid" id="a" style="grid-template-columns:1fr 1fr;align-items:start"><div></div><div></div></div>`);
+ const cols=$('#a').children;let pick=null,left=pairs.length,miss=false;
+ [0,1].forEach(side=>shuffle(pairs.map((p,i)=>[p[side],i])).forEach(([t,i])=>{const b=btn(t);b.style.cssText='width:100%;margin-bottom:8px;min-height:96px;font-size:15px';cols[side].appendChild(b);
+  b.onclick=()=>{
+   if(!side){sClick();cols[0].querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick={b,i};msg('حالا نتیجه‌اش را پیدا کن.');return}
+   if(!pick){msg('اول از ستون راست یک کار انتخاب کن 👉');return}
+   if(pick.i!==i){miss=true;wrong(b,'این نتیجه‌ی آن کار نیست 🤔');return}
+   [b,pick.b].forEach(x=>{x.disabled=true;x.classList.remove('sel');x.classList.add('ok');x.insertAdjacentHTML('afterbegin',`<i class="num">${fa(5-left)}</i> `)});
+   pick=null;add(miss?2:4);miss=false;left--;cheer();msg('جفت درست!');
+   if(!left)done('رعایت مقررات یعنی خانه‌ای آرام، امن و مرتب! 💖')}}));
+}
+
+/* ---------- مرحله ۵ ---------- */
+let thanks='';
+function stage5(){
+ card(`<h2>💌 مرحله ۵: کارت قدردانی</h2><p>از یکی از اعضای خانواده تشکر کن.</p><p><b>برای چه کسی؟</b></p><div class="grid" id="w" style="grid-template-columns:repeat(4,1fr)"></div>
+ <p style="margin-top:10px"><b>یک جمله‌ی تشکر بنویس</b><br><small>مثال: از اینکه در درس‌هایم به من کمک کردی، ممنونم.</small></p><input id="tx" maxlength="90" style="max-width:100%;font-size:17px" placeholder="از اینکه..." aria-label="جمله‌ی تشکر">`);
+ let who='';
+ [['👩','مادر'],['👨','پدر'],['👧','خواهر'],['👦','برادر']].forEach(([e,t])=>{const b=btn(`<span>${e}</span>${t}`);b.style.padding='6px 2px';$('#w').appendChild(b);b.onclick=()=>{sClick();who=t;$('#w').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))}});
+ const send=btn('ساختن کارت 🎀','go');$('.card').insertBefore(send,$('#msg'));
+ send.onclick=()=>{const text=$('#tx').value.trim();
+  if(!who){msg('اول انتخاب کن کارت برای چه کسی است 👆');return}
+  if(text.split(/\s+/).length<3){msg('یک جمله‌ی کامل‌تر بنویس ✏️');return}
+  send.disabled=true;send.remove();add(16);thanks=`به نام خدا\n${who} خوبم\n${text}\nاز طرف ${name}`;
+  const d=document.createElement('div');d.className='thanks';d.style.whiteSpace='pre-line';d.textContent='🎀 '+thanks;$('.card').insertBefore(d,$('#msg'));
+  $('#tx').disabled=true;done('چه کارت مهربانی! آن را به خانواده‌ات نشان بده. 💝')};
+}
+const STAGES=[stage1,stage2,stage3,stage4,stage5];
+/* ---------- شروع و پایان ---------- */
+function start(){
+ score=0;stage=0;$('#hud').style.display='none';
+ card(`<div class="big">🏡👨‍👩‍👧‍👦</div><h1>خانه‌ی قانونمند</h1><p>اجتماعی سوم دبستان، درس ۹<br>مقرّرات خانه‌ی ما</p>
+  <div id="f"><input id="nm" maxlength="25" placeholder="نام تو چیست؟" autocomplete="off" aria-label="نام دانش‌آموز"><br><button type="button" class="go" id="play">بزن بریم! 🚀</button></div>`);
+ const begin=()=>{name=$('#nm').value.trim();if(!name){msg('اول اسم قشنگت را بنویس ✏️');return}
+  audio();sGood();$('#who').textContent=name.split(' ')[0];$('#pts').textContent=fa(0);$('#bar i').style.width='0';$('#hud').style.display='flex';STAGES[0]()};
+ $('#play').onclick=begin;$('#nm').onkeydown=e=>{if(e.key==='Enter')begin()};
+}
+function finish(){
+ const stars=score>=85?3:score>=55?2:1;
+ const level=['','تلاش خوبی کردی! یک بار دیگر بازی کن 🌱','خیلی خوب! کمی دیگر تا قهرمانی 💪','خیلی عالی! تو قهرمان مقرّرات خانه هستی 👑'][stars];
+ $('#hud').style.display='none';
+ card(`<div class="big">🏆</div><h1>کارنامه‌ی قهرمان</h1><div class="result"><b id="rn"></b><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div></div><p>${level}</p><p>🏠 <b>مأموریت خانه:</b> یک هفته، هر روز دو کمکِ خودت را در کاربرگ «من کمک می‌کنم» بنویس.</p>`);
+ const d=document.createElement('div');d.className='thanks';d.style.whiteSpace='pre-line';d.textContent='🎀 '+thanks;$('.card').insertBefore(d,$('#msg'));
+ $('#rn').textContent=`${name} 🌟 ${fa(score)} امتیاز از ۱۰۰`;
+ nextBtn('بازی دوباره 🔄',start);party();toast('تبریک! 🎊');
+}
+$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇':'🔊';if(ac)muted?ac.suspend():ac.resume()};
+start();
+</script>
+</body>
+</html>
